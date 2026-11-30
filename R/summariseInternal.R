@@ -318,24 +318,24 @@ addInObservation <- function(x, inObservation, cdm, episode, name) {
       cdm[["observation_period"]] |>
         dplyr::select(
           "person_id",
-          "obs_start" = "observation_period_start_date",
-          "obs_end" = "observation_period_end_date"
+          "omopsketch_obs_start" = "observation_period_start_date",
+          "omopsketch_obs_end" = "observation_period_end_date"
         ),
       by = dplyr::join_by(
         "person_id",
-        "start_date" >= "obs_start",
-        "start_date" <= "obs_end"
+        "start_date" >= "omopsketch_obs_start",
+        "start_date" <= "omopsketch_obs_end"
       )
     )
 
   if (episode) {
     x <- x |>
       dplyr::mutate("in_observation" = dplyr::if_else(
-        !is.na(.data$obs_start) &
+        !is.na(.data$omopsketch_obs_start) &
           (
             is.na(.data$end_date) |
-              (.data$end_date >= .data$obs_start &
-                .data$end_date <= .data$obs_end)
+              (.data$end_date >= .data$omopsketch_obs_start &
+                .data$end_date <= .data$omopsketch_obs_end)
           ),
         "TRUE",
         "FALSE"
@@ -343,14 +343,14 @@ addInObservation <- function(x, inObservation, cdm, episode, name) {
   } else {
     x <- x |>
       dplyr::mutate("in_observation" = dplyr::if_else(
-        !is.na(.data$obs_start),
+        !is.na(.data$omopsketch_obs_start),
         "TRUE",
         "FALSE"
       ))
   }
 
   x |>
-    dplyr::select(-"obs_start", -"obs_end") |>
+    dplyr::select(-"omopsketch_obs_start", -"omopsketch_obs_end") |>
     dplyr::compute(name = name)
 }
 
