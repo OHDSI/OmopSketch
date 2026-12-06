@@ -160,23 +160,10 @@ shinyCharacteristics <- function(result,
     panelDetails$summarise_trend_episode$title <- "Observation Period Trends"
     panelDetails$summarise_trend_episode$data$type <- "episode"
 
-    panelDetails$summarise_trend_episode$content$plot$reactive <- "<filtered_data> |>
-    OmopSketch::plotTrend(
-      facet = input$facet,
-      colour = input$colour
-    )"
-
     panelDetails$summarise_trend_event <- panelDetails$summarise_trend
     panelDetails$summarise_trend_event$icon <- NULL
     panelDetails$summarise_trend_event$title <- "Clinical Tables Trends"
     panelDetails$summarise_trend_event$data$type <- "event"
-
-
-    panelDetails$summarise_trend_event$content$plot$reactive <- "<filtered_data> |>
-    OmopSketch::plotTrend(
-      facet = input$facet,
-      colour = input$colour
-    )"
 
     panelDetails$summarise_trend <- NULL
 
