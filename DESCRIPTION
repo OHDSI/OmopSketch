@@ -1,6 +1,6 @@
 Package: OmopSketch
 Title: Characterise Tables of an OMOP Common Data Model Instance
-Version: 1.1.1
+Version: 1.1.2
 Authors@R: c(
     person( 
         "Marta", "Alcalde-Herraiz", 
@@ -81,7 +81,7 @@ Imports:
     tibble,
     tidyr
 Depends: 
-    R (>= 4.1)
+    R (>= 4.2)
 URL: https://OHDSI.github.io/OmopSketch/
 BugReports: https://github.com/OHDSI/OmopSketch/issues
 VignetteBuilder: knitr
