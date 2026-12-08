@@ -1,3 +1,11 @@
+# OmopSketch 1.1.2
+- short tests for supported dbms by @catalamarti in #616
+- fix tables labels by @cecicampanile in #620
+- Add plot palettes to scarlet brand by @cecicampanile in #621
+- Use inequality join in addInObservation() for multiple observation periods by @chenyangsu in #622
+- fix plot trend in shinyCharacteristics by @cecicampanile in #623
+- Replace stats::lag with dplyr::lag in calculations in plotObservationPeriod by @cecicampanile in #624
+
 # OmopSketch 1.1.1
 
 -   get concept types from cdm\$concept by @cecicampanile in #604
