@@ -14,7 +14,7 @@ validateIntervals <- function(interval, call = parent.frame()) {
   )
 
   if (interval == "quarters") {
-    quarters <- "month"
+    interval <- "month"
   } else {
     interval <- gsub("s$", "", interval)
   }
