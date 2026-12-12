@@ -132,7 +132,9 @@ plotObservationPeriod <- function(result,
         "observation_period_ordinal",
         "variable_name",
         omopgenerics::strataColumns(result),
-        omopgenerics::additionalColumns(result)))
+        omopgenerics::additionalColumns(result)
+        )
+        )
       )|>
       dplyr::mutate(
         dx = .data$density_x - dplyr::lag(.data$density_x),
