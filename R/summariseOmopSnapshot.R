@@ -69,7 +69,7 @@ summariseOmopSnapshot <- function(cdm) {
     dplyr::mutate(estimate_type = "character")
 
   # observation period count
-  opCount <- printInteger(omopgenerics::numberRecords(cdm$person))
+  opCount <- omopgenerics::numberRecords(cdm$observation_period)
   if (opCount > 0) {
     x <- cdm$observation_period |>
       dplyr::ungroup() |>
@@ -85,7 +85,7 @@ summariseOmopSnapshot <- function(cdm) {
   result$observation_period <- dplyr::tibble(
     estimate_name = c("count", "start_date", "end_date"),
     estimate_type = c("integer", "date", "date"),
-    estimate_value = c(opCount, x$start_date, x$end_date)
+    estimate_value = c(printInteger(opCount), x$start_date, x$end_date)
   )
 
   # source
