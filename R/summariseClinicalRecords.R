@@ -507,6 +507,8 @@ addVariables <- function(x, tableName, quality, conceptSummary) {
         by = dplyr::join_by(
           "person_id",
           "start_date" >= "obs_start",
+          "start_date" <= "obs_end",
+          "end_date" >= "obs_start",
           "end_date" <= "obs_end"
         )
       )
